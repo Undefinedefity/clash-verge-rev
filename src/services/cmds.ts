@@ -106,6 +106,10 @@ export async function patchProfile(index: string, profile: ProfilePatch) {
   })
 }
 
+export async function getTrafficHistory() {
+  return commands.getTrafficHistory()
+}
+
 export async function getClashInfo() {
   return commands.getClashInfo()
 }

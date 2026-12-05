@@ -18,7 +18,7 @@ import {
   alpha,
   useTheme,
 } from '@mui/material'
-import { ReactNode, memo, useMemo, useRef } from 'react'
+import { ReactNode, memo, useMemo, useRef, useState } from 'react'
 import { ErrorBoundary, FallbackProps } from 'react-error-boundary'
 import { useTranslation } from 'react-i18next'
 
@@ -33,6 +33,7 @@ import {
   EnhancedCanvasTrafficGraph,
   type EnhancedCanvasTrafficGraphRef,
 } from './enhanced-canvas-traffic-graph'
+import { TrafficHistoryDialog } from './traffic-history-dialog'
 
 interface StatCardProps {
   icon: ReactNode
@@ -190,6 +191,7 @@ export const EnhancedTrafficStats = () => {
   const { verge } = useVerge()
   const trafficRef = useRef<EnhancedCanvasTrafficGraphRef>(null)
   const pageVisible = useVisibility()
+  const [historyOpen, setHistoryOpen] = useState(false)
 
   // 是否显示流量图表
   const trafficGraph = verge?.traffic_graph ?? true
@@ -317,20 +319,30 @@ export const EnhancedTrafficStats = () => {
         console.error('[EnhancedTrafficStats]', error, errorInfo)
       }
     >
-      <Grid container spacing={1} columns={{ xs: 8, sm: 8, md: 12 }}>
-        {trafficGraph && (
-          <Grid size={12}>
-            {/* 流量图表区域 */}
-            {trafficGraphComponent}
-          </Grid>
+      <>
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 1 }}>
+          <Button size="small" onClick={() => setHistoryOpen(true)}>
+            {t('home.components.traffic.details.open')}
+          </Button>
+        </Box>
+        {historyOpen && (
+          <TrafficHistoryDialog onClose={() => setHistoryOpen(false)} />
         )}
-        {/* 统计卡片区域 */}
-        {statCards.map((card) => (
-          <Grid key={card.title} size={4}>
-            <CompactStatCard {...card} />
-          </Grid>
-        ))}
-      </Grid>
+        <Grid container spacing={1} columns={{ xs: 8, sm: 8, md: 12 }}>
+          {trafficGraph && (
+            <Grid size={12}>
+              {/* 流量图表区域 */}
+              {trafficGraphComponent}
+            </Grid>
+          )}
+          {/* 统计卡片区域 */}
+          {statCards.map((card) => (
+            <Grid key={card.title} size={4}>
+              <CompactStatCard {...card} />
+            </Grid>
+          ))}
+        </Grid>
+      </>
     </ErrorBoundary>
   )
 }

@@ -22,6 +22,8 @@ export const commands = {
   getNetworkInterfaces: () =>
     __TAURI_INVOKE<string[]>('get_network_interfaces'),
   getSystemHostname: () => __TAURI_INVOKE<string>('get_system_hostname'),
+  getTrafficHistory: () =>
+    __TAURI_INVOKE<TrafficHistory_Serialize>('get_traffic_history'),
   restartApp: () => __TAURI_INVOKE<null>('restart_app'),
   installUpdate: (
     version: string,
@@ -787,6 +789,14 @@ export type PrfSelected_Serialize = {
   now: string | null
 }
 
+export type ProcessTrafficRow = {
+  start: number
+  process: string
+  outbound: string
+  upload: number
+  download: number
+}
+
 export type ProfileCreate = ProfileCreate_Serialize | ProfileCreate_Deserialize
 
 export type ProfileCreate_Deserialize = {
@@ -1088,6 +1098,47 @@ export type SystemProxy = {
 export type ToggleableProxyPort = {
   enabled: boolean
   port: number
+}
+
+export type TrafficHistory =
+  | TrafficHistory_Serialize
+  | TrafficHistory_Deserialize
+
+export type TrafficHistory_Deserialize = {
+  started_at: number
+  collecting: boolean
+  hours: TrafficRow[]
+  totals: TrafficTotal[]
+  gaps: number[]
+  last_seen?: number
+  process_started_at?: number
+  processes?: ProcessTrafficRow[]
+}
+
+export type TrafficHistory_Serialize = {
+  started_at: number
+  collecting: boolean
+  hours: TrafficRow[]
+  totals: TrafficTotal[]
+  gaps: number[]
+  last_seen: number
+  process_started_at: number
+  processes: ProcessTrafficRow[]
+}
+
+export type TrafficRow = {
+  start: number
+  inbound: string
+  outbound: string
+  node: string
+  upload: number
+  download: number
+}
+
+export type TrafficTotal = {
+  start: number
+  upload: number
+  download: number
 }
 
 export type UnlockItem = UnlockItem_Serialize | UnlockItem_Deserialize

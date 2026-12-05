@@ -15,6 +15,7 @@ pub mod runstate;
 pub mod service;
 pub mod sysopt;
 pub mod timer;
+pub mod traffic_history;
 pub mod tray;
 pub mod updater;
 pub mod validate;

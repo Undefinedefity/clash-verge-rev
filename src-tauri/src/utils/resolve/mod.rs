@@ -80,6 +80,8 @@ async fn resolve_setup() {
         init_core_manager().await;
     });
 
+    crate::core::traffic_history::start();
+
     init_silent_updater();
 
     let _ = futures::join!(

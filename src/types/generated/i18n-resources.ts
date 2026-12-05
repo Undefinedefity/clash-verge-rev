@@ -187,6 +187,51 @@ export interface TranslationResources {
             linear: string
             smooth: string
           }
+          details: {
+            clearSelection: string
+            close: string
+            collecting: string
+            daily: string
+            date: string
+            direct: string
+            disconnected: string
+            download: string
+            empty: string
+            error: string
+            gap: string
+            gapHint: string
+            hourly: string
+            inbound: string
+            limit: string
+            loading: string
+            nodeBreakdown: string
+            open: string
+            otherInbound: string
+            outbound: string
+            period: string
+            processAll: string
+            processHint: string
+            processName: string
+            processNoData: string
+            processNotStarted: string
+            processSince: string
+            processTitle: string
+            proxy: string
+            proxyInbound: string
+            selectedPeriod: string
+            selectHint: string
+            showAllProcesses: string
+            showFewerProcesses: string
+            since: string
+            title: string
+            total: string
+            tun: string
+            unknown: string
+            upload: string
+            vpnEstimate: string
+            vpnEstimateHint: string
+            vpnNoData: string
+          }
           diagnostics: string
           legends: {
             download: string
